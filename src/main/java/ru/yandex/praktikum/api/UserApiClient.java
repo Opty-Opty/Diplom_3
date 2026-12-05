@@ -1,5 +1,6 @@
 package ru.yandex.praktikum.api;
 
+import io.qameta.allure.Step;
 import io.restassured.http.ContentType;
 import io.restassured.response.ValidatableResponse;
 import ru.yandex.praktikum.config.AppConfig;
@@ -11,6 +12,7 @@ import static io.restassured.RestAssured.given;
 
 public class UserApiClient {
 
+    @Step("Зарегистрировать тестового пользователя через API и получить токен")
     public String registerUserAndGetToken(User user) {
         ValidatableResponse response = given()
                 .baseUri(AppConfig.BASE_URL)
@@ -22,6 +24,7 @@ public class UserApiClient {
         return response.extract().path("accessToken");
     }
 
+    @Step("Авторизовать тестового пользователя через API и получить токен")
     public String loginUserAndGetToken(User user) {
         ValidatableResponse response = given()
                 .baseUri(AppConfig.BASE_URL)
@@ -33,6 +36,7 @@ public class UserApiClient {
         return response.extract().path("accessToken");
     }
 
+    @Step("Удалить тестового пользователя через API")
     public void deleteUser(String accessToken) {
         if (accessToken != null) {
             try {

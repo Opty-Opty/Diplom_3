@@ -1,7 +1,8 @@
 package ru.yandex.praktikum.config;
 
 public class AppConfig {
-н    public static final String REGISTER_URL = BASE_URL + "/register";
+    public static final String BASE_URL = "https://qa-stellarburgers.education-services.ru";
+    public static final String REGISTER_URL = BASE_URL + "/register";
     public static final String LOGIN_URL = BASE_URL + "/login";
     public static final String FORGOT_PASSWORD_URL = BASE_URL + "/forgot-password";
 
